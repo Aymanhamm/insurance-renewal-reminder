@@ -1,0 +1,7 @@
+django==4.2.11
+celery==5.3.6
+pandas==2.2.2
+openpyxl==3.1.2
+redis==5.0.1
+twilio==9.2.3
+python-dotenv==1.0.1

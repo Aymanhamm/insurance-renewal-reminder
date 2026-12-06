@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Employee Account - Insurance Reminder System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+            min-height: 100vh; 
+            color: #333; 
+        }
+        .header { 
+            background: rgba(255,255,255,0.95); 
+            backdrop-filter: blur(10px); 
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1); 
+            padding: 1rem 2rem; 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; 
+        }
+        .header-left { 
+            display: flex; 
+            align-items: center;
+            gap: 1rem;
+        }
+        .header-left a {
+            color: inherit;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 0;
+            padding: 0;
+        }
+        .header-actions {
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+        }
+        .nav-link i {
+            margin-right: 0.25rem;
+        }
+        .logo { 
+            width: 40px; 
+            height: 40px; 
+            object-fit: contain;
+            display: block;
+        }
+        .header h1 { 
+            color: #4a5568; 
+            margin: 0;
+            padding: 0;
+            font-size: 1.5rem; 
+            font-weight: 300;
+            line-height: 1.2;
+        }
+        .nav-link { 
+            padding: .5rem 1rem; 
+            background: #f7fafc; 
+            border: 2px solid transparent; 
+            border-radius: 25px; 
+            text-decoration: none; 
+            color: #4a5568; 
+            font-weight: 500; 
+            transition: all .3s ease; 
+        }
+        .nav-link:hover { 
+            background: #e2e8f0; 
+            transform: translateY(-2px); 
+        }
+        .container { 
+            max-width: 600px; 
+            margin: 2rem auto; 
+            padding: 0 2rem; 
+        }
+        .form-container { 
+            background: rgba(255,255,255,0.95); 
+            backdrop-filter: blur(10px); 
+            border-radius: 20px; 
+            padding: 2rem; 
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1); 
+        }
+        .form-group { 
+            margin-bottom: 1.5rem; 
+        }
+        .form-group label { 
+            display: block; 
+            margin-bottom: .5rem; 
+            font-weight: 500; 
+            color: #4a5568; 
+        }
+        .form-control { 
+            width: 100%; 
+            padding: 1rem; 
+            border: 2px solid #e2e8f0; 
+            border-radius: 10px; 
+            font-size: 1rem; 
+            transition: all .3s ease; 
+        }
+        .form-control:focus { 
+            outline: none; 
+            border-color: #667eea; 
+            box-shadow: 0 0 0 3px rgba(102,126,234,.1); 
+        }
+        .btn { 
+            background: linear-gradient(135deg, #667eea, #764ba2); 
+            color: #fff; 
+            border: none; 
+            padding: 1rem 2rem; 
+            border-radius: 25px; 
+            font-size: 1rem; 
+            font-weight: 500; 
+            cursor: pointer; 
+            transition: all .3s ease; 
+            box-shadow: 0 4px 15px rgba(102,126,234,.3); 
+        }
+        .btn:hover { 
+            transform: translateY(-2px); 
+            box-shadow: 0 6px 20px rgba(102,126,234,.4); 
+        }
+        .btn-secondary { 
+            background: linear-gradient(135deg, #a0aec0, #718096); 
+        }
+        .alert { 
+            padding: 1rem; 
+            border-radius: 10px; 
+            margin-bottom: 1rem; 
+        }
+        .alert-success { 
+            background: #c6f6d5; 
+            color: #22543d; 
+            border: 1px solid #9ae6b4; 
+        }
+        .alert-error { 
+            background: #fed7d7; 
+            color: #742a2a; 
+            border: 1px solid #feb2b2; 
+        }
+        .errorlist { 
+            color: #742a2a; 
+            font-size: .9rem; 
+            margin-top: .5rem; 
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-left">
+            <a href="{% url 'home' %}" class="d-flex align-items-center text-decoration-none">
+                <img src="/static/images/logo.png" alt="Logo" class="logo me-2">
+                <h1 class="mb-0">Insurance Reminder System</h1>
+            </a>
+        </div>
+        <div class="header-actions">
+            <a href="{% url 'home' %}" class="nav-link">
+                <i class="bi bi-house-door"></i> Home
+            </a>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="form-container">
+            <h2 style="text-align: center; margin-bottom: 2rem; color: #4a5568;">Create Employee Account</h2>
+            
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+            
+            <form method="post">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="{{ form.username.id_for_label }}">Username</label>
+                    {{ form.username }}
+                    {% if form.username.errors %}
+                        <div class="errorlist">{{ form.username.errors }}</div>
+                    {% endif %}
+                </div>
+                
+                <div class="form-group">
+                    <label for="{{ form.first_name.id_for_label }}">First Name</label>
+                    {{ form.first_name }}
+                    {% if form.first_name.errors %}
+                        <div class="errorlist">{{ form.first_name.errors }}</div>
+                    {% endif %}
+                </div>
+                
+                <div class="form-group">
+                    <label for="{{ form.last_name.id_for_label }}">Last Name</label>
+                    {{ form.last_name }}
+                    {% if form.last_name.errors %}
+                        <div class="errorlist">{{ form.last_name.errors }}</div>
+                    {% endif %}
+                </div>
+                
+                <div class="form-group">
+                    <label for="{{ form.email.id_for_label }}">Email</label>
+                    {{ form.email }}
+                    {% if form.email.errors %}
+                        <div class="errorlist">{{ form.email.errors }}</div>
+                    {% endif %}
+                </div>
+                
+                <div class="form-group">
+                    <label for="{{ form.phone_number.id_for_label }}">Phone Number (Optional)</label>
+                    {{ form.phone_number }}
+                    {% if form.phone_number.errors %}
+                        <div class="errorlist">{{ form.phone_number.errors }}</div>
+                    {% endif %}
+                </div>
+                
+                <div class="form-group">
+                    <label for="{{ form.password1.id_for_label }}">Password</label>
+                    {{ form.password1 }}
+                    {% if form.password1.errors %}
+                        <div class="errorlist">{{ form.password1.errors }}</div>
+                    {% endif %}
+                </div>
+                
+                <div class="form-group">
+                    <label for="{{ form.password2.id_for_label }}">Confirm Password</label>
+                    {{ form.password2 }}
+                    {% if form.password2.errors %}
+                        <div class="errorlist">{{ form.password2.errors }}</div>
+                    {% endif %}
+                </div>
+                
+                <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                    <button type="submit" class="btn">Create Employee</button>
+                    <a href="{% url 'manage_users' %}" class="btn btn-secondary" style="text-decoration: none; text-align: center;">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

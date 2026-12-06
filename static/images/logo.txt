@@ -1,0 +1,9 @@
+Logo Description:
+- A circular logo with gradient background (blue to purple)
+- White checkmark symbol in the center
+- Represents insurance/reminder system with approval/verification theme
+- Size: 40x40 pixels
+- Colors: #667eea to #764ba2 gradient, white checkmark, #4a5568 border
+
+This is a placeholder. You can replace this with your own logo image file (PNG, JPG, or SVG format).
+Recommended dimensions: 40x40 pixels or larger (will be scaled down automatically).

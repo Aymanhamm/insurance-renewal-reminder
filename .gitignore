@@ -1,0 +1,23 @@
+# Secrets
+.env
+
+# Local database and uploaded client files (personal data, never commit)
+db.sqlite3
+media/
+
+# Celery beat state
+celerybeat-schedule*
+
+# Django
+staticfiles/
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
